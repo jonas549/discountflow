@@ -68,3 +68,20 @@ redirect_urls = [
 
 [build]
 automatically_update_urls_on_dev = true
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Acceso a la red en la tienda online (obligatorio desde diciembre de 2026 para
+# apps con extensión de tema o app proxy):
+# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
+#
+# Lista VACÍA a propósito: en la tienda, la app no carga nada ni llama a ningún
+# servidor fuera de Shopify. Los assets del bloque de packs los sirve Shopify,
+# las imágenes salen del CDN de Shopify, y todo lo demás va por el app proxy
+# (/apps/discountflow/...), que la tienda sirve desde su propio dominio. El chat
+# de soporte vive solo en el admin y no cuenta.
+#
+# Si algún día un bloque o el widget de cupones carga algo de un servidor
+# externo, ese servidor va acá (https://host, sin ruta) o Shopify lo marca.
+# ══════════════════════════════════════════════════════════════════════════════
+[network_access]
+allowed_sources = []

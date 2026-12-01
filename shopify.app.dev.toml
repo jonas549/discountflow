@@ -99,3 +99,8 @@ prefix = "apps"
 
 [build]
 automatically_update_urls_on_dev = true
+
+# Acceso a la red en la tienda online: igual que producción (ver el comentario
+# de [network_access] en shopify.app.toml). Lista vacía a propósito.
+[network_access]
+allowed_sources = []
