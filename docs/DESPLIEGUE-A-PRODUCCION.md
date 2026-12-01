@@ -80,7 +80,9 @@ pierde.
 
 ```bash
 # 3 · Activar
-npx shopify app release --version=discountflow-N --force
+npx shopify app release --version=discountflow-N --allow-updates
+# (CLI 5.x desde el 2026-12-01: `--force` ya no existe desde la CLI 4.0.
+#  Nunca `--allow-deletes` salvo que se quiera BORRAR una extensión.)
 
 # 4 · Verificar las Functions instaladas
 ```
@@ -223,7 +225,7 @@ Si el código nuevo está sirviendo, las migraciones aplicaron.
 | | Cómo | ¿Se puede sin Vercel CLI? |
 |---|---|---|
 | **1 · Vercel** | Instant Rollback desde el dashboard | 🔴 **No.** Alternativa: `git revert` + push a `main` (un build completo, ~4 min) |
-| **2 · Function** | `config use shopify.app.toml` → `release --version=<anterior> --force` → `config use dev` | 🟢 **Sí**, un comando |
+| **2 · Function** | `config use shopify.app.toml` → `release --version=<anterior> --allow-updates` → `config use dev` | 🟢 **Sí**, un comando |
 | **3 · Migraciones** | **No se revierten.** Son `ALTER TYPE ADD VALUE`: aditivas e inertes | — |
 
 🔴 **ANTES de cualquier rollback, comprobar si hay campañas de un tipo nuevo:**
